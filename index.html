@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TIME MAGIC KYIV — Час бути собою</title>
+<meta name="claude:search" content="Інтерактивний сайт творчого простору TIME MAGIC KYIV у Києві: прокрутка відкриває сцени, світло слідує за пальцем, 9 напрямів ховаються за дверима, а передзапис на відкриття можна залишити у формі. Бірюзово-жовті кольори, звукові хвилі. Схоже на сторітелінг-лендінг для студії чи творчої школи.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;family=Rubik:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--teal:#065F5F;--yellow:#FCD93F;--mint:#B5E0D8;--bg:#065F5F;--fg:#fff;--acc:#FCD93F;--hd:'Rubik','Segoe UI',Arial,sans-serif;--bd:'Montserrat','Segoe UI',Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+body{margin:0;font:400 17px/1.55 var(--bd);background:var(--bg);color:var(--fg);transition:background-color .9s,color .9s;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40;transition:background-color .9s}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--hd);font-weight:800;line-height:.98;letter-spacing:-.025em}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+header{position:fixed;z-index:30;left:0;right:0;top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;align-items:center;padding:12px 20px;pointer-events:none}
+header>*{pointer-events:auto}
+.logo{display:flex;gap:9px;align-items:center;color:var(--fg);text-decoration:none;font:700 15px/1 var(--hd);letter-spacing:.02em;transition:color .9s}
+.logo svg{fill:var(--acc);transition:fill .9s}
+.logo small{display:block;font:500 9px var(--bd);letter-spacing:.4em;margin-top:3px}
+.btn{display:inline-block;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font:600 16px var(--bd);padding:15px 26px;cursor:pointer;text-decoration:none;transition:transform .2s,background-color .9s,color .9s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+header .btn{padding:9px 16px;font-size:14px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.scene{min-height:100svh;padding:90px 22px;display:grid;align-content:center;max-width:1040px;margin:0 auto}
+.pin{position:relative;height:var(--h)}
+.stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden;padding:60px 22px}
+.stick>*{grid-area:1/1}
+.stick>.in{transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1);opacity:0;transform:translateY(46px);width:100%;max-width:960px}
+.stick>.in.on{opacity:1;transform:none}
+.stick>.in.on~.in{transform:translateY(46px)}
+/* hero */
+.hero{min-height:100svh;display:grid;align-content:center;padding:100px 22px 60px;max-width:1040px;margin:0 auto}
+.spot{position:relative;font-size:clamp(66px,20vw,200px);line-height:.88;margin-bottom:28px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.spot .base{color:var(--mint);opacity:.2}
+.spot .lit{position:absolute;inset:0;color:var(--yellow);-webkit-mask-image:radial-gradient(circle clamp(110px,26vw,230px) at var(--x,50%) var(--y,50%),#000 20%,transparent 100%);mask-image:radial-gradient(circle clamp(110px,26vw,230px) at var(--x,50%) var(--y,50%),#000 20%,transparent 100%)}
+.hero p{max-width:28em;font-size:19px;color:#dff3ee;margin-bottom:28px}
+.hint{margin-top:30px;font-size:14px;opacity:.7;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+/* manifesto */
+.ml{font:800 clamp(30px,6.4vw,70px)/1.06 var(--hd);letter-spacing:-.02em;max-width:15em}
+.ml b{display:block;font-size:1.7em;line-height:.95}
+/* doubts */
+.q{font-size:clamp(34px,8.4vw,86px)}
+.q span{background:linear-gradient(var(--acc),var(--acc)) no-repeat 0 56%/0 .09em;transition:background-size .7s}
+.in.ans .q span{background-size:100% .09em}
+.a{font:500 clamp(18px,3vw,26px)/1.4 var(--bd);color:var(--acc);margin-top:22px;max-width:24em;opacity:0;transform:translateY(14px);transition:all .7s .25s}
+.in.ans .a{opacity:1;transform:none}
+.fin .btn{margin-top:26px}
+/* doors */
+.dh{position:absolute;top:calc(env(safe-area-inset-top,0px) + 66px);left:22px;right:22px;z-index:2}
+.dh h2{font-size:clamp(30px,6vw,56px)}
+.dh p{font-size:15px;margin-top:8px;opacity:.85}
+#track{--dw:min(70vw,290px);display:flex;gap:24px;padding:0 calc(50vw - var(--dw)/2);width:max-content;will-change:transform;align-items:flex-end;margin-top:110px}
+.door{flex:none;width:var(--dw);height:min(58svh,440px);position:relative;perspective:1000px;cursor:pointer}
+.inner,.leaf{position:absolute;inset:0;border-radius:999px 999px 20px 20px}
+.inner{background:var(--yellow);color:var(--teal);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:30px 24px 28px;transition:box-shadow .8s}
+.inner b{font:800 24px/1.05 var(--hd)}.inner i{font:500 15px/1.4 var(--bd);font-style:normal}
+.inner a{font:600 14px var(--bd);color:var(--yellow);background:var(--teal);padding:10px 16px;border-radius:10px;text-decoration:none;align-self:flex-start}
+.leaf{background:var(--teal);color:#fff;transform-origin:left center;transition:transform .9s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:30px 20px;text-align:center;gap:16px;backface-visibility:hidden;box-shadow:inset 0 0 0 6px rgba(181,224,216,.25)}
+.leaf svg{width:68px;height:68px;fill:none;stroke:var(--yellow);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.leaf b{font:700 21px/1.1 var(--hd)}
+.door.open .leaf{transform:rotateY(-108deg)}
+.door.open .inner{box-shadow:0 0 90px 10px rgba(252,217,63,.75)}
+.door:not(.open) .inner{pointer-events:none}
+.prog{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:22px;right:22px;height:3px;background:rgba(6,95,95,.2);border-radius:9px;z-index:2}
+.prog i{display:block;height:100%;width:0;background:var(--teal);border-radius:9px}
+.aud{font-size:14px;margin-top:6px}
+/* gate */
+.gw{display:grid;gap:34px;align-items:center;justify-items:center}
+@media(min-width:800px){.gw{grid-template-columns:1fr 1fr}}
+.gw h2{font-size:clamp(40px,8vw,84px)}
+.gate{position:relative;width:min(80vw,320px);height:min(58svh,420px);border-radius:999px 999px 0 0;overflow:hidden;background:var(--yellow);color:var(--teal);cursor:pointer;box-shadow:0 0 0 8px rgba(181,224,216,.25)}
+.gate .t{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:34px 24px;text-align:center;align-items:center}
+.gate .t b{font:800 28px/1 var(--hd)}.gate .t span{font-size:15px}
+.gate .btn{background:var(--teal);color:var(--yellow);font-size:14px;padding:11px 18px}
+.gl,.gr{position:absolute;top:0;bottom:0;width:50.5%;background:#0b7777;transition:transform 1s cubic-bezier(.7,0,.2,1);display:grid;place-items:center}
+.gl{left:0;border-right:2px solid rgba(255,255,255,.2)}.gr{right:0}
+.gl svg,.gr svg{width:44px;fill:var(--yellow)}
+.gate.open .gl{transform:translateX(-101%)}.gate.open .gr{transform:translateX(101%)}
+.gate:not(.open) .t{pointer-events:none}
+/* about / loc */
+.about{display:grid;gap:36px;padding-top:100px}
+@media(min-width:800px){.about{grid-template-columns:1fr 1fr}}
+.about h2{font-size:clamp(34px,6vw,60px)}
+.about p+p{margin-top:12px}
+.sp{position:fixed;width:22px;height:22px;margin:-11px 0 0 -11px;z-index:50;pointer-events:none;fill:var(--acc);animation:tw .9s ease-out forwards}
+@keyframes tw{to{opacity:0;transform:translateY(-26px) rotate(90deg) scale(.2)}}
+.metro{border-top:2px solid currentColor;margin-top:16px;padding-top:14px;font-weight:600}
+/* form */
+form{display:grid;gap:14px;max-width:560px;margin-top:26px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:500 16px var(--bd);padding:14px;border-radius:12px;border:2px solid transparent;background:#fff;color:var(--teal);width:100%}
+.dirs{display:flex;flex-wrap:wrap;gap:8px}
+.dirs label{display:inline-flex;gap:6px;font-weight:500;font-size:14px;background:rgba(255,255,255,.12);padding:8px 12px;border-radius:99px;align-items:center;cursor:pointer}
+.dirs input,.ck input{width:auto;accent-color:var(--yellow)}
+.ck{display:flex;gap:10px;font-weight:400;font-size:14px}
+.hp{position:absolute;left:-9999px}
+.err{color:var(--yellow);font-weight:600;font-size:14px;min-height:1em}
+.ok{display:none;margin-top:26px}.ok h3{font-size:36px}
+footer{padding:36px 22px 50px;font-size:14px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;max-width:1040px;margin:0 auto}
+footer a{color:var(--yellow)}
+#splash{position:fixed;inset:0;z-index:100;background:var(--yellow);color:var(--teal);display:grid;place-items:center;transition:opacity .8s,visibility .8s;cursor:pointer}
+#splash.out{opacity:0;visibility:hidden}
+.sl{text-align:center}
+.sb{position:relative;display:flex;gap:10px;align-items:center;justify-content:center;height:130px}
+.sb i{width:14px;height:calc(var(--h)*1.3px);background:var(--teal);border-radius:9px;transform:scaleY(0);animation:grow .7s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--n)*.09s + .2s)}
+@keyframes grow{to{transform:scaleY(1)}}
+.sb svg{position:absolute;top:-8px;right:calc(50% - 108px);width:34px;fill:var(--teal);transform:scale(0) rotate(-90deg);animation:pop .6s 1s forwards}
+@keyframes pop{to{transform:scale(1) rotate(0)}}
+.sl b{display:block;font:800 clamp(30px,8vw,46px)/1 var(--hd);margin-top:22px;opacity:0;animation:fi .6s 1.2s forwards}
+.sl small{display:block;font:500 13px var(--bd);letter-spacing:.7em;margin-top:8px;padding-left:.7em;opacity:0;animation:fi .6s 1.5s forwards}
+.sl em{display:block;font:500 17px var(--bd);font-style:normal;margin-top:26px;opacity:0;animation:fi .6s 2s forwards}
+@keyframes fi{to{opacity:1}}
+.hr{display:flex;gap:8px;align-items:center}
+.ig{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--bg);transition:background-color .9s,color .9s,transform .2s}
+.ig:hover{transform:rotate(-8deg) scale(1.08)}
+.map{border-radius:24px;overflow:hidden;margin-top:22px;background:#065F5F}
+.map svg{display:block;width:100%;height:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><div class="sl"><div class="sb"><i style="--h:30;--n:0"></i><i style="--h:48;--n:1"></i><i style="--h:70;--n:2"></i><i style="--h:100;--n:3"></i><i style="--h:70;--n:4"></i><i style="--h:48;--n:5"></i><i style="--h:30;--n:6"></i><svg viewBox="0 0 24 24"><use href="#s"/></svg></div><b>TIME MAGIC</b><small>KYIV</small><em>Час бути собою.</em></div></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="s" viewBox="0 0 24 24"><path d="M12 0C12 8 16 12 24 12C16 12 12 16 12 24C12 16 8 12 0 12C8 12 12 8 12 0Z"/></symbol></defs></svg>
+<header>
+<a class="logo" href="#top" aria-label="TIME MAGIC KYIV"><svg width="38" height="32" viewBox="0 0 40 32" id="lg"></svg><span>TIME MAGIC<small>KYIV</small></span></a>
+<span class="hr"><a class="ig" href="https://instagram.com/time.magic.kyiv" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg></a><a class="btn" href="#form">Передзапис</a></span>
+</header>
+<main>
+<section class="hero" id="top" data-bg="teal">
+<h1 class="spot" id="spot"><span class="base">Час<br>бути<br>собою.</span><span class="lit" aria-hidden="true">Час<br>бути<br>собою.</span></h1>
+<p>Творчий простір для дітей, підлітків і дорослих. Київ, скоро відкриття.</p>
+<div><a class="btn" href="#form">Записатися на відкриття</a></div>
+<p class="hint">Веди пальцем по літерах. Далі гортай ↓</p>
+</section>
+
+<section class="pin" data-bg="yel" data-n="3" style="--h:320svh">
+<div class="stick">
+<p class="ml in"><b>Співати.</b>Навіть якщо ніколи раніше не співав.</p>
+<p class="ml in"><b>Танцювати.</b>Навіть якщо не знаєш жодного руху.</p>
+<p class="ml in"><b>Творити.</b>Навіть якщо ще сумніваєшся у собі.</p>
+</div></section>
+
+<section class="pin" data-bg="teal" data-n="4" style="--h:480svh" id="dq">
+<div class="stick">
+<div class="in"><h2 class="q"><span>А якщо в мене немає таланту?</span></h2><p class="a">Талант не потрібен на старті. Він з’являється з практикою.</p></div>
+<div class="in"><h2 class="q"><span>А якщо мені вже пізно?</span></h2><p class="a">Починати можна в будь-якому віці. У нас вчаться діти, підлітки й дорослі.</p></div>
+<div class="in"><h2 class="q"><span>А якщо в мене не вийде?</span></h2><p class="a">Спершу не виходить майже в усіх. Тут можна помилятися без осуду.</p></div>
+<div class="in fin"><h2 class="q" style="color:var(--yellow)">А якщо саме це стане твоєю улюбленою справою?</h2><a class="btn" href="#dirs">Покажи, що тут є</a></div>
+</div></section>
+
+<section class="pin" data-bg="mint" id="dirs" style="--h:520svh">
+<div class="stick" style="padding:0">
+<div class="dh"><h2>9 напрямів. Один творчий простір.</h2><p>Не потрібно обирати лише одне. Торкнись дверей. Індивідуальні й групові заняття, від 3 років залежно від напряму.</p></div>
+<div id="track"></div>
+<div class="prog"><i id="pr"></i></div>
+</div></section>
+
+<section class="scene" data-bg="teal">
+<div class="gw">
+<div><h2>Будь серед <span style="color:var(--yellow)">перших.</span></h2><p style="margin-top:18px;font-size:19px;max-width:20em">Ми готуємо відкриття. Відчини двері й подивись, що на тебе чекає.</p></div>
+<div><div class="gate" id="gate" tabindex="0" role="button" aria-label="Відчинити двері">
+<div class="t"><b>Магія відкриття</b><span>Кожному гостю відкриття — гарантована знижка на перше заняття або абонемент.</span><a class="btn" href="#form" onclick="event.stopPropagation()">Отримати запрошення</a></div>
+<div class="gl"><svg viewBox="0 0 24 24"><use href="#s"/></svg></div><div class="gr"></div>
+</div><p class="hint" id="gh" style="text-align:center">Торкнись дверей</p></div>
+</div></section>
+
+<section class="scene about" data-bg="yel">
+<div><h2>Ми створюємо місце, де можна бути собою.</h2>
+<p style="margin-top:18px">TIME MAGIC працює з 2 березня 2025 року, а Київ — новий етап. Ми допомагаємо людям розкривати себе через творчість, незалежно від віку та досвіду.</p>
+<p>Засновниця — Олександра Яремчук. Команду в Києві зараз формуємо. Ціни скоро з’являться.</p></div>
+<div><h3 style="font-size:clamp(30px,5vw,46px)">Творчість ближче, ніж здається.</h3>
+<p style="margin-top:14px;font-size:20px;font-weight:600">вул. Зоологічна, 4А<br>Київ · Шевченківський район</p>
+<p class="metro">Метро: Політехнічний інститут, Лук’янівська</p>
+<div class="map"><svg viewBox="0 0 400 300" role="img" aria-label="Схематична карта: вул. Зоологічна, 4А"><rect width="400" height="300" fill="#065F5F"/><rect x="262" y="96" width="120" height="62" rx="14" fill="#0f8a7a" opacity=".7"/><path d="M0 250H400M0 170H400M0 80H400M120 0V300M250 0V300M340 0V300" stroke="#B5E0D8" stroke-opacity=".28" stroke-width="10" stroke-linecap="round" fill="none"/><g><path d="M250 170c-14-18-22-26-22-38a22 22 0 0 1 44 0c0 12-8 20-22 38z" fill="#FCD93F"/><circle cx="250" cy="132" r="8" fill="#065F5F"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="1.8s" repeatCount="indefinite"/></g><text x="250" y="196" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-size="12" font-weight="600">вул. Зоологічна, 4А</text><text x="392" y="292" text-anchor="end" fill="#B5E0D8" font-family="Montserrat,sans-serif" font-size="9" opacity=".7">Схема, не в масштабі</text><g><animateMotion dur="7s" repeatCount="indefinite" path="M30 250H120V170H250" keyPoints="0;1;1" keyTimes="0;.68;1" calcMode="linear"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -7;0 0;0 -7;0 0;0 -7;0 0" keyTimes="0;.68;.74;.8;.86;.92;.96;1" dur="7s" repeatCount="indefinite"/><g transform="scale(1.7)" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="0" cy="-22" r="4" fill="#FCD93F" stroke="none"/><path d="M0-18V-8M0-16L-5-12M0-16L5-12" stroke="#FCD93F" stroke-width="2.6"/><rect x="-6" y="-14" width="12" height="6" rx="1.5" fill="#B5E0D8" stroke="#FCD93F" stroke-width="1"/><path d="M5-12L10-18" stroke="#FCD93F" stroke-width="1.6"><animateTransform attributeName="transform" type="rotate" values="-25 5 -12;20 5 -12;-25 5 -12" dur=".35s" repeatCount="indefinite"/></path><path d="M0-8L-4 0M0-8L5-2" stroke="#FCD93F" stroke-width="2.6"><animate attributeName="opacity" values="1;0" dur=".4s" calcMode="discrete" repeatCount="indefinite"/></path><path d="M0-8L4 0M0-8L-5-2" stroke="#FCD93F" stroke-width="2.6" opacity="0"><animate attributeName="opacity" values="0;1" dur=".4s" calcMode="discrete" repeatCount="indefinite"/></path></g></g></g></svg></div><p class="row" style="margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Київ+вул.+Зоологічна+4А">Відкрити в Google Maps</a><a class="btn" target="_blank" rel="noopener" href="https://instagram.com/time.magic.kyiv">Наш Instagram</a></p></div>
+</section>
+
+<section class="scene" id="form" data-bg="teal">
+<h2 style="font-size:clamp(38px,8vw,76px)">Передзапис на <span style="color:var(--yellow)">відкриття</span></h2>
+<p style="margin-top:14px;max-width:28em">Залиш контакти, і ми напишемо, щойно двері відкриються.</p>
+<form id="f" novalidate>
+<label>Ім’я<input name="name" autocomplete="name"></label>
+<label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+380"></label>
+<label>Хто буде займатися<select name="who"><option>Я</option><option>Моя дитина</option><option>Підліток</option></select></label>
+<label>Вік<input name="age" inputmode="numeric" placeholder="Наприклад, 7"></label>
+<div><div style="font-weight:600;font-size:15px;margin-bottom:8px">Напрями</div><div class="dirs" id="dsel"></div></div>
+<label>Коментар<textarea name="msg" rows="3"></textarea></label>
+<input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="ck"><input type="checkbox" name="ok">Погоджуюся на обробку моїх даних для зв’язку</label>
+<div class="err" id="err" role="alert"></div>
+<button class="btn" type="submit">Записатися на відкриття</button>
+</form>
+<div class="ok" id="ok"><h3>Дякуємо! Ми скоро з вами зв’яжемося ✦</h3><p style="margin-top:10px">Ми напишемо вам найближчим часом.</p></div>
+</section>
+</main>
+<footer><span><b>TIME MAGIC KYIV</b> · Час бути собою.</span><a href="https://instagram.com/time.magic.kyiv" target="_blank" rel="noopener">@time.magic.kyiv</a></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
+var B=document.body,bar='252,217,63',px=-1,py=-1,lastMove=-9e3,vel=0,ly=scrollY;
+var C={teal:['#065F5F','#fff','#FCD93F','252,217,63'],yel:['#FCD93F','#065F5F','#065F5F','6,95,95'],mint:['#B5E0D8','#065F5F','#065F5F','6,95,95']};
+function tone(k){var c=C[k];B.style.setProperty('--bg',c[0]);B.style.setProperty('--fg',c[1]);B.style.setProperty('--acc',c[2]);bar=c[3]}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)tone(e.target.dataset.bg)})},{rootMargin:'-50% 0px -50% 0px'});
+$$('[data-bg]').forEach(function(s){io.observe(s)});
+var L=[10,16,24,32,24,16,10];
+$('#lg').innerHTML=L.map(function(h,i){return'<rect x="'+i*5+'" y="'+(32-h)/2+'" width="3" height="'+h+'" rx="1.5"/>'}).join('')+'<path d="M36 0c0 3 1 4 4 4-3 0-4 1-4 4 0-3-1-4-4-4 3 0 4-1 4-4z"/>';
+/* icons + data */
+var I={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',pia:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 6v7M12 6v7M16 6v7"/>',gui:'<path d="M14 10l7-7M18 3l3 3"/><circle cx="9" cy="15" r="5"/><circle cx="9" cy="15" r="1.4"/>',dr:'<ellipse cx="12" cy="14" rx="8" ry="4"/><path d="M4 14v4c0 2 4 3 8 3s8-1 8-3v-4M5 3l6 8M19 3l-6 8"/>',act:'<path d="M4 5h16v7a8 8 0 0 1-16 0z"/><path d="M8.5 10h.01M15.5 10h.01M8.5 15c2 2 5 2 7 0"/>',dan:'<circle cx="13" cy="4" r="2"/><path d="M13 7l-2 6 4 3-1 5M11 13l-5-2M13 8l5 3M11 13l-3 7"/>',pa:'<path d="M4 20c4 0 5-2 5-4 0-3 3-3 5-6l6-6 2 2-6 6c-3 2-3 5-6 6-1 1-3 2-6 2z"/>',sp:'<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 10h8"/>',mt:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/><path d="M8 11h2l1.5-3 2 6 1.5-3h1"/>'};
+var D=[['Вокал','mic','Голос, дихання, впевненість. Починай навіть без слуху.'],['Фортепіано','pia','Від перших нот до улюблених мелодій.'],['Гітара','gui','Акорди, ритм і пісні для душі.'],['Барабани','dr','Ритм, який можна відчути всім тілом.'],['Акторська майстерність','act','Сцена, голос і вільне тіло.'],['Хореографія','dan','Рух без страху помилитися.'],['Малювання','pa','Фарби, форми й власний стиль.'],['Логопедія та логоритміка','sp','Чітка мова через ритм і гру.'],['Музикотерапія','mt','Звук, що заспокоює й підтримує.']];
+var T=$('#track'),S=$('#dsel');
+D.forEach(function(d){
+var e=document.createElement('div');e.className='door';e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label',d[0]);
+e.innerHTML='<div class="inner"><b>'+d[0]+'</b><i>'+d[2]+'</i><a href="#form" data-d="'+d[0]+'">Хочу сюди</a></div><div class="leaf"><svg viewBox="0 0 24 24" aria-hidden="true">'+I[d[1]]+'</svg><b>'+d[0]+'</b></div>';
+e.addEventListener('click',function(){e.classList.toggle('open')});
+e.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();e.classList.toggle('open')}});
+T.appendChild(e);
+S.insertAdjacentHTML('beforeend','<label><input type="checkbox" name="dir" value="'+d[0]+'">'+d[0]+'</label>');
+});
+$$('.inner a').forEach(function(a){a.addEventListener('click',function(ev){ev.stopPropagation();var c=$('#dsel input[value="'+a.dataset.d+'"]');if(c)c.checked=true})});
+/* gate */
+var G=$('#gate');function tg(){G.classList.toggle('open');$('#gh').style.opacity=G.classList.contains('open')?0:1}
+G.addEventListener('click',tg);G.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();tg()}});
+var sp=$('#splash');function hs(){sp.classList.add('out');setTimeout(function(){sp.remove()},1000)}
+setTimeout(hs,3300);sp.addEventListener('click',hs);
+/* scroll driver */
+var pins=$$('.pin');
+function upd(){
+var h=innerHeight;
+pins.forEach(function(p){
+var r=p.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(r.height-h))),n=+p.dataset.n;
+if(n){var k=Math.min(n-1,Math.floor(t*n)),sub=t*n-k,ins=p.querySelectorAll('.in');
+for(var i=0;i<ins.length;i++){ins[i].classList.toggle('on',i===k);ins[i].classList.toggle('ans',i===k&&sub>.5&&i<3&&n===4)}}
+else if(p.id==='dirs'){
+var m=T.scrollWidth-innerWidth;T.style.transform='translateX('+(-t*m)+'px)';$('#pr').style.width=(t*100)+'%';
+var best=null,bd=9e9;$$('.door').forEach(function(d){var q=d.getBoundingClientRect(),dd=Math.abs(q.left+q.width/2-innerWidth/2);if(dd<bd){bd=dd;best=d}});
+if(r.top<h*.5&&r.bottom>h*.5)$$('.door').forEach(function(d){d.classList.toggle('open',d===best&&bd<d.offsetWidth*.55)})}
+});
+}
+addEventListener('scroll',function(){var y=scrollY;vel+=Math.abs(y-ly);ly=y;upd()},{passive:true});
+addEventListener('resize',upd);
+/* pointer: light + sparkles */
+var spot=$('#spot'),lt=0;
+function mv(e){px=e.clientX;py=e.clientY;lastMove=performance.now();
+var r=spot.getBoundingClientRect();spot.style.setProperty('--x',(px-r.left)+'px');spot.style.setProperty('--y',(py-r.top)+'px');
+var n=performance.now();if(n-lt>70){lt=n;var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','sp');s.setAttribute('viewBox','0 0 24 24');s.style.left=px+'px';s.style.top=py+'px';s.innerHTML='<use href="#s"/>';document.body.appendChild(s);setTimeout(function(){s.remove()},900)}}
+addEventListener('pointermove',mv,{passive:true});
+addEventListener('pointerleave',function(){px=-1});
+/* canvas bars */
+var cv=$('#bg'),x=cv.getContext('2d'),W,H;
+function rs(){var d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+rs();addEventListener('resize',rs);
+function draw(t){
+x.clearRect(0,0,W,H);var g=26,n=Math.ceil(W/g),mh=H*.4;vel*=.92;x.lineCap='round';x.lineWidth=9;
+for(var i=0;i<n;i++){
+var bx=i*g+g/2,a=(Math.sin(t/700+i*.45)+Math.sin(t/1100+i*.9))/4+.5;a=a*.4+.08+Math.min(vel/500,.5);
+if(px>0)a+=Math.max(0,1-Math.abs(bx-px)/150)*.5;
+x.strokeStyle='rgba('+bar+',.22)';x.beginPath();x.moveTo(bx,H);x.lineTo(bx,H-Math.min(1,a)*mh);x.stroke()}
+if(t-lastMove>2500){var r=spot.getBoundingClientRect();spot.style.setProperty('--x',(r.width*(.5+.4*Math.sin(t/1700)))+'px');spot.style.setProperty('--y',(r.height*(.5+.4*Math.sin(t/1300+1)))+'px')}
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw);upd();
+/* form */
+var F=$('#f'),E=$('#err');
+F.addEventListener('submit',function(e){e.preventDefault();if(F.site.value)return;
+if(!F.name.value.trim()||F.phone.value.replace(/\D/g,'').length<10){E.textContent='Вкажіть ім’я та телефон: щонайменше 10 цифр.';return}
+if(!F.ok.checked){E.textContent='Підтвердіть згоду на обробку даних.';return}
+E.textContent='';var bt=F.querySelector('button[type=submit]');bt.disabled=true;bt.textContent='Надсилаємо…';
+var ds=[].slice.call(F.querySelectorAll('input[name=dir]:checked')).map(function(i){return i.value});
+fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:F.name.value.trim(),phone:F.phone.value.trim(),who:F.who.value,age:F.age.value.trim(),dirs:ds,msg:F.msg.value.trim(),site:F.site.value})}).then(function(r){if(!r.ok)throw 0;F.style.display='none';$('#ok').style.display='block'}).catch(function(){bt.disabled=false;bt.textContent='Записатися на відкриття';E.textContent='Не вдалося надіслати. Спробуйте ще раз або напишіть нам в Instagram.'})});
+})();
+</script>
+</body>
+</html>
